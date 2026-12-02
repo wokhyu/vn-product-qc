@@ -1,0 +1,14 @@
+{
+  "n_images": 146,
+  "n_wrong": 8,
+  "shown": [
+    "train__30-lon-tra-bi-dao-wonderfarm-240ml-202103290405119769_jpg.rf.9fd0eccc2f06a3c822d2ff63540c7fb6.jpg",
+    "train__mtTTsL1em1xZGHtZVFtB_simg_de2fe0_250x250_maxb_jpg.rf.54f4f6ea166c3ad92d3f785b17c88307.jpg",
+    "train__T5ciUL42AHrm5OU5ZXUZ_simg_b5529c_320x320_maxb_jpg.rf.7b768cafc9311c408f8282d760022101.jpg",
+    "train__mua-1-loc-7up-tang-1-chai-pepsi-cola-15l-202112281106121839_jpg.rf.846827f84e7a89b8ef9c5862ea559cee.jpg",
+    "train__bcf17144666fd6efbdf5a24cfe3bf8d1_tn_jpg.rf.847bc37caec44fcc7d75c3836e41c0af.jpg",
+    "train__tai-sao-nen-chon-dich-vu-thu-mua-vo-lon-bia-tai-quan-minh-phat_jpg.rf.c44addcddcf774be32828bd7fb61abb1.jpg",
+    "train__nuoc-ngot-thai_jpg.rf.d7fb70b8f2bc2ec2614bb22783d08c24.jpg",
+    "train__f6558abf777cb622ef6d106_jpg.rf.de7a1d1e885b978a4ca86f046a005d11.jpg"
+  ]
+}

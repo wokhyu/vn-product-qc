@@ -1,0 +1,4 @@
+model,minutes,epochs_cfg,time_cap_h,batch,imgsz,finished_at,note
+yolo11n,12,40,0.6,8,640,2026-12-02T09:02:34,dừng tay ở epoch 13 vì máy chạy pin
+yolo11n,16.6,40,0.6,8,640,2026-12-02T09:42:31
+yolo11s,57.3,40,0.4,8,640,2026-12-02T10:55:09

@@ -1,386 +1,96 @@
-# 🏭 Ron 88 Bottle Quality Inspection System
+# Hệ thống Camera AI kiểm tra lỗi bao bì sản phẩm hãng Việt Nam
 
-A production-grade conveyor belt quality inspection system using computer vision to detect defects in Ron 88 water bottles. The system uses YOLOv8s object detection to identify various defects and controls an Arduino-based servo mechanism to automatically reject defective bottles in real-time.
+Đề tài cuối kì môn Computer Vision. Hệ thống nhận sản phẩm của các hãng phổ biến ở Việt Nam, tìm lỗi bao bì chai (nắp lỏng, mất nắp, thiếu nước, thiếu nhãn), rồi kết luận `PASS`, `FAIL` hoặc `REVIEW`. Có demo trên ảnh, video và camera real-time.
 
-**Project Highlights:**
-- 1,500 images collected and annotated entirely by myself using CVAT
-- Trained on Kaggle (T4 GPU) using YOLOv8s (Small)
-- Real-time detection across 7 classes with bounding box annotations
-- Multi-defect capable: detects multiple issues on a single bottle simultaneously
-- Arduino UNO + MG90S servo rejection system with calibrated timing
-- Streamlit dashboard for production analytics
+## Nguồn gốc mã nguồn
 
-## 📺 Demo
+Repo này được sửa từ [jihadakbr/water-bottle-quality-inspection](https://github.com/jihadakbr/water-bottle-quality-inspection) (hệ thống kiểm tra chai Ron 88: YOLOv8s, gán nhãn CVAT, camera real-time, Arduino, dashboard Streamlit). Repo gốc không ghi license: mọi quyền với phần code và model gốc (xem bảng dưới) thuộc tác giả repo gốc. Bản này chỉ phục vụ mục đích học tập, và sẽ gỡ phần của repo gốc nếu tác giả yêu cầu. Lịch sử commit gốc được giữ nguyên để ghi rõ nguồn.
 
-[![YouTube Demo](https://img.shields.io/badge/YouTube-Demo-red?logo=youtube)](https://youtu.be/JA_5Sh8w96o?si=3z7rx-KOIAFZf6KR)
+| Phần | Nguồn |
+| --- | --- |
+| `script/capture_dataset.py`, `script/ron88_defect_production.py`, `arduino/`, `model/`, `inference_result/` mẫu | Repo gốc, giữ nguyên |
+| `streamlit/ron88_dashboard.py` | Repo gốc, sửa để đọc kết quả `PASS/FAIL/REVIEW` |
+| `script/realtime_vn_qc.py` | Sửa từ `ron88_defect_production.py`: hai model, webcam mặc định, ghi ảnh/video, Arduino tùy chọn |
+| `src/qc_utils.py`, `tests/` | Repo giữa kì của nhóm ([wokhyu/packaging-qc-camera-ai](https://github.com/wokhyu/packaging-qc-camera-ai)), thêm sản phẩm sai/không thấy và OCR tùy chọn trong `decide` |
+| `tools/prepare_split.py`, `tools/evaluate.py` | Chuyển từ notebook giữa kì `02_deformed_bottles_kaggle.ipynb` |
+| `tools/download_roboflow.py`, `tools/train.py`, `tools/gold.py`, `tools/image_analysis.py`, `tools/make_*.py`, `tools/package_report.py`, `src/pipeline.py`, `app/streamlit_app.py` | Nhóm viết mới |
 
-**Links:**
-- **Training (Kaggle)**: [Ron 88 Production Training](https://www.kaggle.com/code/jihadakbr/ron88-prod-training)
-- **Dataset (Kaggle)**: [Water Bottle Defect-Level Detection Dataset](https://www.kaggle.com/datasets/jihadakbr/water-bottle-defect-level-detection-dataset)
+Báo cáo LaTeX và slide không nằm trong repo này.
 
-> The dataset includes 1,500 annotated images with CVAT annotations. Feel free to use it for your own projects!
+## Dữ liệu
 
-## Features
+| Model | Dataset | Vai trò |
+| --- | --- | --- |
+| `brand` | Roboflow, xem `results/brand/data_card.json` | Nhận sản phẩm hãng Việt Nam, so với sản phẩm kì vọng |
+| `defect` | Roboflow, xem `results/defect/data_card.json` | Lỗi chai: `losse_cap`, `no_cap`, `underfilled`, `miss_label` |
 
-- **Real-time Defect Detection**: Detects multiple defect types including:
-  - Low fill level
-  - Missing cap
-  - Loose cap
-  - Debris contamination
-  - Label damage
-  - Wrong brand detection
+Hai dataset có bộ nhãn khác nhau nên được train thành hai model, không gộp. Dữ liệu, weight và khóa API không nằm trong Git.
 
-- **Automated Rejection**: Arduino-controlled servo mechanism automatically pushes defective bottles off the conveyor belt
+## Cài đặt
 
-- **Production Monitoring**: Real-time statistics and quality metrics tracking
-
-- **Interactive Dashboard**: Streamlit-based dashboard for viewing inspection reports and analytics
-
-## System Components
-
-### 1. Computer Vision Detection (`script/ron88_defect_production.py`)
-- YOLO-based multi-class detection system
-- Defect-level quality inspection
-- Real-time frame processing with detection zones
-- Multi-defect accumulation across frames
-- Automatic CSV report generation
-
-**Detection Strategy:**
-- **Stage 1**: Detect bottle type (Ron 88 or other brand)
-- **Stage 2**: Detect defects (supports multiple defects per bottle)
-- **Decision**: PASS only if Ron 88 with NO defects
-
-**Key Features:**
-- Detection cooldown to prevent duplicate processing
-- Frame accumulation for stable defect detection
-- Persistent decision display
-- Quality rate tracking
-- Per-bottle logging with unique IDs
-
-### 2. Dataset Capture Tool (`script/capture_dataset.py`)
-- Interactive camera-based dataset collection
-- Manual camera settings control (brightness, contrast, exposure, gain)
-- Visual guides for consistent bottle positioning
-- Organized dataset folder structure by defect category
-
-**Supported Categories:**
-- good
-- underfilled
-- no_cap
-- loose_cap
-- debris
-- damaged_label
-- wrong_bottle
-
-### 3. Arduino Servo Control (`arduino/ron88_servo_control/`)
-- Timed rejection mechanism
-- Queued rejection system (handles up to 10 pending rejections)
-- Configurable timing parameters:
-  - Detection delay (time from camera to servo)
-  - Push duration (how long servo stays active)
-  - Cooldown period between rejections
-
-**Commands:**
-- `R` - Queue bottle rejection
-- `G` - Log good bottle
-- `S` - Display session statistics
-
-### 4. Streamlit Dashboard (`streamlit/ron88_dashboard.py`)
-- Session report viewer
-- Visual analytics:
-  - Pass/Reject pie chart
-  - Defect breakdown bar chart
-- Filterable inspection log
-- Summary metrics display
-
-## Dataset
-
-**Total Images**: 1,500 images (all collected and annotated by myself)
-
-**Annotation Tool**: CVAT (Computer Vision Annotation Tool)
-
-**Annotation Strategy**: Defect-level detection with bounding boxes
-- Each image contains multiple bounding boxes
-- Stage 1: Entire bottle detection (brand identification)
-- Stage 2: Specific defect localization (precise issue pinpointing)
-
-**Distribution**:
-- **Good Ron 88**: 600 images (no defects, proper quality)
-- **Underfilled**: 250 images (various fill levels)
-- **No Cap**: 150 images (missing cap completely)
-- **Loose Cap**: 150 images (tilted, half-screwed, or cracked caps)
-- **Debris**: 150 images (contamination)
-- **Damaged Label**: 100 images (torn, crooked, peeled, missing labels)
-- **Wrong Bottle**: 100 images (Golda, Coca Cola, other brands)
-
-**Data Collection**:
-- Fixed camera position (30-50cm overhead, perpendicular to belt)
-- Consistent lighting setup
-- Multiple bottle rotations for good coverage
-- Various defect severities captured
-
-**Annotation Format**: YOLO 1.1 format with bounding boxes
-
-## Model
-
-The system uses **YOLOv8s (Small)** trained on Kaggle with T4 GPU.
-
-**Two-Stage Detection Approach:**
-
-**Stage 1: Bottle Detection & Brand Classification**
-- `bottle_ron88` (class 0) - Detects entire Ron 88 bottle
-- `bottle_other_brand` (class 1) - Detects non-Ron 88 bottles (wrong brand)
-
-**Stage 2: Defect Detection & Localization**
-- `defect_low_fill` (class 2) - Water level below acceptable threshold
-- `defect_no_cap` (class 3) - Bottle neck/cap area missing cap
-- `defect_loose_cap` (class 4) - Cap tilted, half-screwed, or damaged
-- `defect_debris` (class 5) - Contamination spots (can detect multiple per bottle)
-- `defect_label_damage` (class 6) - Torn, crooked, or missing label
-
-**Detection Thresholds:**
-- Bottle confidence: 0.70 (higher threshold for bottle detection)
-- Defect confidence: 0.60 (slightly lower for defect sensitivity)
-
-**Model Files:**
-- `model/best.pt` - PyTorch model (used in production)
-- `model/best.onnx` - ONNX format (for edge deployment)
-
-**Training Platform**: Kaggle (NVIDIA Tesla T4 GPU)
-
-**Key Capabilities:**
-- **Multi-defect detection**: Single bottle can have multiple defects detected simultaneously
-- **Frame accumulation**: Collects defects across 5 frames before final decision
-- **Brand discrimination**: Rejects any non-Ron 88 bottles regardless of quality
-
-## Inference Results
-
-The system automatically generates CSV reports in `inference_result/`:
-
-**Per-bottle report** (`report_YYYYMMDD_HHMMSS.csv`):
-- Bottle ID (unique timestamp-based ID)
-- Timestamp
-- Bottle number
-- Result (PASS/REJECT)
-- Bottle type
-- Defects detected
-
-**Session summary** (`summary_YYYYMMDD_HHMMSS.csv`):
-- Session date and duration
-- Total inspected
-- Good Ron 88 count
-- Rejected count
-- Quality rate percentage
-- Defect breakdown by type
-- Multi-defect bottle count
-
-## Equipment & Hardware
-
-### Conveyor Belt Construction
-The conveyor belt was built manually using:
-- Blackboard frame (base structure)
-- Stainless steel rails
-- PVC pipes (rollers)
-- Bearings
-- Motorcycle seat cover material (belt fabric)
-- Acrylic lane divider (to separate good/reject lanes)
-- JGY-370 DC Gearbox Motor (30 RPM, 7.4 kg.cm torque, 12V)
-- 12V Power Supply
-
-### Computer Vision & Control
-- Logitech C270 HD 720p Webcam (fixed overhead position)
-- Arduino UNO (microcontroller for servo control)
-- MG90S Servo Motor (2.2 kg/cm torque, 6.6V)
-- Laptop/Computer for inference
-
-### Wiring Diagram
-```
-MG90S Servo (3 wires):
-├─ Signal (Orange) ──→ Arduino Pin 9
-├─ VCC (Red)       ──→ Arduino 5V
-└─ GND (Brown)     ──→ Arduino GND
-
-Arduino:
-├─ Pin 9   ──→ Servo Signal (Orange)
-├─ 5V      ──→ Servo VCC (Red)
-├─ GND     ──→ Servo GND (Brown)
-└─ USB     ──→ Computer (for serial communication)
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+.\.venv\Scripts\python.exe -m pip install ultralytics roboflow streamlit opencv-python pandas scikit-learn seaborn plotly pyserial
+copy .env.example .env    # rồi điền ROBOFLOW_API_KEY
 ```
 
-## Requirements
+## Chạy toàn bộ
 
-### Python Dependencies
-```bash
-pip install ultralytics opencv-python pyserial streamlit pandas plotly
+```powershell
+$py = ".\.venv\Scripts\python.exe"
+& $py tools/download_roboflow.py --cfg brand      # tải, ghi results/brand/data_card.json
+& $py tools/prepare_split.py --cfg brand          # chia 70/15/15 theo nhóm ảnh gốc, chống rò rỉ
+& $py tools/train.py --cfg brand                  # finetune YOLO
+& $py tools/evaluate.py --cfg brand --gold        # metric test, gold test, latency; copy weights/brand.pt
+& $py tools/image_analysis.py --cfg brand         # đánh giá theo ảnh: đặc trưng, Recall theo điều kiện, độ bền, ảnh sai
+# lặp lại với --cfg defect (chia tập theo video, xem configs/defect.yaml: clip_regex)
+& $py tools/prepare_split.py --cfg defect_frame   # đối chứng: chia theo frame, để đo ảnh hưởng của rò rỉ
+& $py tools/make_demo_video.py                    # video mô phỏng băng chuyền từ các video test
+& $py tools/make_report_assets.py                 # bảng và hình cho report/
+& $py tools/make_slides.py                        # slides/slides.pdf
+& $py tools/package_report.py                     # report_overleaf.zip
 ```
 
-**Required packages:**
-- `opencv-python` (cv2) - Camera capture and image processing
-- `ultralytics` - YOLOv8 object detection
-- `pyserial` - Arduino serial communication
-- `streamlit` - Dashboard web interface
-- `pandas` - Data handling
-- `plotly` - Interactive charts
+Dataset `defect` là frame cắt từ 17 video. Chia theo ảnh làm frame gần trùng nằm ở cả train và test, nên `prepare_split.py` chia theo video (`clip_regex`). Chọn model: mAP50-95 cao nhất trên val; model nhỏ hơn kém không quá `select_tolerance` (0,02) thì ưu tiên model nhỏ.
 
-## Usage
+## Kết quả chính
 
-### 1. Capture Dataset
-```bash
-python script/capture_dataset.py
-```
-- Set the `category` variable in the script
-- Press SPACEBAR to capture images
-- Press Q to quit
+Số liệu đầy đủ trong `results/<tên>/summary.json`.
 
-### 2. Run Production Inspection
-```bash
-python script/ron88_defect_production.py
-```
-- Configure `MODEL_PATH` and `ARDUINO_PORT`
-- Press Q to quit
-- Press R to reset statistics
-- Press S to view statistics
+| | `brand` (YOLO11n) | `defect` (YOLO11n, chia theo video) |
+| --- | --- | --- |
+| mAP50 / mAP50-95 test | 0,879 / 0,729 | 0,998 / 0,708 |
+| Mức ảnh | 94,5% ảnh đúng sản phẩm (146 ảnh) | Recall 100%, Specificity 100% (899 frame, 5 video) |
+| Biến đổi làm giảm mạnh nhất | Mờ chuyển động: mAP50 0,58 | Nhiễu σ=20: Recall ảnh lỗi 12% |
 
-### 3. View Dashboard
-```bash
-streamlit run streamlit/ron88_dashboard.py
-```
-- Select inspection session from sidebar
-- View metrics and analytics
-- Filter inspection log by result
+### Gán nhãn thủ công (gold test)
 
-## Configuration
+1. `python tools/gold.py export --cfg brand --n 100` tạo `gold/brand/to_label.zip` và `gold/brand/classes.txt`.
+2. Tạo project Object Detection trên Roboflow, tạo đúng các lớp trong `classes.txt`, upload zip.
+3. Chia ảnh cho 4 thành viên. Mỗi người gán nhãn phần của mình, rồi soát chéo 10 ảnh của bạn khác.
+4. Export dạng YOLOv11, **không resize, không augmentation**, giải nén vào `gold/brand/labeled/`.
+5. `python tools/gold.py import --cfg brand` tạo `results/brand/label_agreement.json`, rồi chạy `python tools/evaluate.py --cfg brand --gold`.
 
-### Detection System
-- Adjust confidence thresholds in `ron88_defect_production.py`:
-  - `BOTTLE_CONFIDENCE`: Threshold for bottle detection (default: 0.70)
-  - `DEFECT_CONFIDENCE`: Threshold for defect detection (default: 0.60)
-  - `DETECTION_COOLDOWN`: Seconds between detections (default: 2.5)
-  - `ACCUMULATION_FRAMES`: Frames to collect before decision (default: 5)
+## Demo
 
-### Arduino Timing
-- Adjust in `ron88_servo_control.ino`:
-  - `DETECTION_DELAY`: Time from detection to servo activation (calculate based on belt speed)
-  - `PUSH_DURATION`: How long servo pushes (default: 1000ms)
-  - `COOLDOWN`: Wait time after rejection (default: 100ms)
-
-## System Workflow
-
-The complete detection and rejection workflow:
-
-```
-1. Logitech C270 HD 720p webcam captures frames from fixed overhead position
-                              ↓
-2. Python processes each frame through YOLOv8s model
-   - Detects bottles (Ron 88 vs other brands)
-   - Classifies defects with bounding boxes
-                              ↓
-3. Decision logic determines PASS or REJECT
-   - PASS: Ron 88 bottle with NO defects
-   - REJECT: Wrong brand OR Ron 88 with defects
-                              ↓
-4. Serial command sent to Arduino UNO
-   - 'G' = Good (pass through)
-   - 'R' = Reject (activate servo)
-                              ↓
-5. Arduino triggers MG90S servo after calibrated delay
-   - Delay calculated: (distance / belt_speed) × 1000 ms
-   - Accounts for time between detection and servo position
-                              ↓
-6. Servo pushes defective bottles off main lane
-   - Push duration: 1000ms (configurable)
-   - Returns to normal position automatically
-                              ↓
-7. Each bottle logged to CSV with unique ID
-   - Timestamp, result, defects detected
-   - Viewable through Streamlit dashboard
+```powershell
+# Ảnh, video, chụp camera trên trình duyệt
+.\.venv\Scripts\streamlit.exe run app/streamlit_app.py
+# Camera real-time (q thoát, s chụp, r ghi video)
+.\.venv\Scripts\python.exe script/realtime_vn_qc.py --cam 0 --expected "<tên lớp sản phẩm>"
+# Chạy trên file video (ví dụ video mô phỏng băng chuyền)
+.\.venv\Scripts\python.exe script/realtime_vn_qc.py --source results/demo_video/input.mp4 --headless --save-video results/demo_video/output.mp4
+# Dashboard thống kê từ log camera
+.\.venv\Scripts\streamlit.exe run streamlit/ron88_dashboard.py
 ```
 
-## System Architecture
+## Kiểm thử
 
-```
-┌─────────────┐
-│   Webcam    │ (USB)
-│  C270 720p  │
-└──────┬──────┘
-       │ Video frames
-       ▼
-┌─────────────────────────────┐
-│   Laptop / Computer         │
-│  ┌────────────────────────┐ │
-│  │ ron88_defect_          │ │
-│  │ production.py          │ │
-│  │                        │ │
-│  │ - OpenCV capture       │ │
-│  │ - YOLOv8s inference    │ │
-│  │ - Multi-defect logic   │ │
-│  │ - CSV logging          │ │
-│  └───────┬────────────────┘ │
-└──────────┼──────────────────┘
-           │ Serial USB
-           │ Commands: 'R' / 'G'
-           ▼
-    ┌──────────────┐
-    │  Arduino UNO │
-    │              │
-    │ - Serial RX  │
-    │ - Timing     │
-    │ - Queue      │
-    └──────┬───────┘
-           │ PWM (Pin 9)
-           ▼
-    ┌──────────────┐
-    │ MG90S Servo  │
-    │  2.2kg/cm    │
-    │              │
-    │ Rejection    │
-    │ Mechanism    │
-    └──────────────┘
-           │
-           ▼
-    Defective bottles
-    pushed to reject lane
-
-
-
-Reports & Analytics:
-┌─────────────────┐
-│ inference_result│
-│  - CSV logs     │
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│ Streamlit       │
-│ Dashboard       │
-│  - Metrics      │
-│  - Charts       │
-│  - Filter log   │
-└─────────────────┘
+```powershell
+python tests/test_qc_utils.py
 ```
 
-## Tools & Technologies
+## Báo cáo và slide
 
-**Computer Vision & ML:**
-- Python 3.x
-- OpenCV (cv2) - Image processing and camera capture
-- Ultralytics YOLOv8s - Object detection model
-- CVAT (cvat.ai) - Dataset annotation platform
-- Kaggle - Model training platform (Tesla T4 GPU)
-
-**Hardware & Control:**
-- Arduino IDE - Arduino programming
-- PySerial - Serial communication Python library
-- Arduino UNO - Microcontroller
-- MG90S Servo Motor (2.2kg/cm, 6.6V)
-- Logitech C270 HD 720p Webcam
-
-**Dashboard & Analytics:**
-- Streamlit - Interactive web dashboard
-- Plotly - Data visualization and charts
-- Pandas - Data manipulation
-
-**Mechanical:**
-- JGY-370 DC Gearbox Motor (30 RPM, 12V)
-- 12V Power Supply
-- Custom conveyor belt (blackboard frame, stainless steel, PVC pipes, bearings)
+`tools/make_report_assets.py`, `tools/make_slides.py` và `tools/package_report.py` sinh bảng, hình, slide và gói Overleaf từ `results/`. Thư mục `report/` và `slides/` không đưa lên repo.

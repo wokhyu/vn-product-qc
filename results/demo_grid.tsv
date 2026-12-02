@@ -1,0 +1,6 @@
+train__35ff8a567695b7cbee8495_jpg.rf.01ec07f46c19df08aad16a853e47f88c.jpg	Sting cans	PASS	
+train__z3401330708015_982ff196013c49db951c95f5a51990aa_jpg.rf.faf47bb6ae33f6d320523e60f36578e2.jpg	Sting cans	FAIL	Sai sản phẩm: thấy Redbull cans, SaiGon Beer, Winter Melon Tea, cần Sting cans
+train__8b9b7eaf7b713d844bafe56f94bb6e39_jpg.rf.4ff269fc808594fa3413846ddaadc1e2.jpg	Sting cans	FAIL	Sai sản phẩm: thấy Vinamilk 1l box, cần Sting cans
+train__1790743514401_2231360754819762873_2066837267695391200_mp4-0018_jpg.rf.07deed76cf17550d78253008272c8b09.jpg	None	PASS	
+train__1790763091612_2231360754819762873_2066837267695391200_mp4-0100_jpg.rf.5b4acc6df253d2c018c177f687b21c8c.jpg	None	REVIEW	Score lỗi gần ngưỡng: 0.47
+train__1790765771146_2231360754819762873_2066837267695391200_mp4-0093_jpg.rf.12ea8c29e60b11def54f26bd854dcca5.jpg	None	FAIL	Lỗi bao bì: thiếu nước (score 0.81)

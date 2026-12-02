@@ -28,3 +28,36 @@ model/old/
 # Streamlit dashboard
 !streamlit/
 !streamlit/**
+
+# ---- Phần nhóm thêm (bản Việt Nam) ----
+!.env.example
+!configs/
+!configs/**
+!src/
+!src/*.py
+!tests/
+!tests/*.py
+!tools/
+!tools/*.py
+!app/
+!app/*.py
+!script/realtime_vn_qc.py
+# Kết quả: chỉ số liệu (csv, json, tsv); hình, video, báo cáo và slide không đưa lên repo
+!results/
+!results/**/
+!results/**/*.csv
+!results/**/*.json
+!results/**/*.tsv
+!gold/
+!gold/*/
+!gold/*/mapping.csv
+!gold/*/classes.txt
+# Không commit dữ liệu, weight, khóa
+.env
+*.pt
+data/
+runs/
+weights/
+.venv/
+report/**/*.aux
+report/**/*.log

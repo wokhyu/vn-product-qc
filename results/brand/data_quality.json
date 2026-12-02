@@ -1,0 +1,38 @@
+{
+  "images_raw": 1122,
+  "groups": 1122,
+  "groups_gt1": 0,
+  "md5_duplicates": 0,
+  "no_label_file": 0,
+  "background_images": 12,
+  "boxes": 1920,
+  "polygon_boxes": 0,
+  "bad_lines": 0,
+  "dropped_duplicates": 0,
+  "leakage": 0,
+  "split_images": {
+    "train": 800,
+    "val": 161,
+    "test": 161
+  },
+  "split_boxes": {
+    "train": 1347,
+    "val": 264,
+    "test": 309
+  },
+  "defect_classes": [],
+  "classes": [
+    "333 Beer",
+    "Chocopie box",
+    "Coca-cola 1.5l bottle",
+    "Mirinda cans",
+    "Pepsi 1.5l bottle",
+    "Pepsi cans",
+    "Redbull cans",
+    "SaiGon Beer",
+    "Sting cans",
+    "TH Truemilk 1l box",
+    "Vinamilk 1l box",
+    "Winter Melon Tea"
+  ]
+}

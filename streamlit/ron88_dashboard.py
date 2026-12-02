@@ -10,7 +10,7 @@ import os
 REPORT_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'inference_result')
 
 st.set_page_config(
-    page_title="Ron 88 QC Dashboard",
+    page_title="VN Product QC Dashboard",
     page_icon="🏭",
     layout="wide",
 )
@@ -65,7 +65,7 @@ st.markdown("""
 st.markdown("""
 <div class="main-header">
     <span>🏭</span>
-    <h1>Ron 88 Quality Control Dashboard</h1>
+    <h1>VN Product Quality Control Dashboard</h1>
 </div>
 <p class="sub-header">Production inspection report viewer</p>
 """, unsafe_allow_html=True)
@@ -103,7 +103,7 @@ df['defects'] = df['defects'].fillna('')
 
 total = len(df)
 passed = len(df[df['result'] == 'PASS'])
-rejected = len(df[df['result'] == 'REJECT'])
+rejected = len(df[df['result'].isin(['REJECT', 'FAIL'])])
 quality_rate = (passed / total * 100) if total > 0 else 0
 
 col1, col2, col3, col4 = st.columns(4)
@@ -134,7 +134,7 @@ with chart_col1:
         names=result_counts.index,
         values=result_counts.values,
         color=result_counts.index,
-        color_discrete_map={'PASS': '#28a745', 'REJECT': '#dc3545'},
+        color_discrete_map={'PASS': '#28a745', 'REJECT': '#dc3545', 'FAIL': '#dc3545', 'REVIEW': '#ffc107'},
         hole=0.4,
     )
     fig_pie.update_layout(
@@ -184,7 +184,7 @@ st.subheader("Inspection Log")
 # Filter controls
 filter_col1, filter_col2 = st.columns([1, 4])
 with filter_col1:
-    result_filter = st.selectbox("Filter by result", ["All", "PASS", "REJECT"])
+    result_filter = st.selectbox("Filter by result", ["All", "PASS", "FAIL", "REVIEW", "REJECT"])
 
 display_df = df[['bottle_id', 'timestamp', 'bottle_number', 'result', 'bottle_type', 'defects']].copy()
 display_df['defects'] = display_df['defects'].replace('', '-')

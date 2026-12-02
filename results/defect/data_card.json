@@ -1,0 +1,70 @@
+{
+  "name": "defect",
+  "workspace": "datq-thanh",
+  "project": "detect-deformed-water-bottles-sy25k",
+  "version": 1,
+  "versions": [
+    1
+  ],
+  "url": "https://universe.roboflow.com/datq-thanh/detect-deformed-water-bottles-sy25k/dataset/1",
+  "license": "MIT",
+  "classes": [
+    "bottle",
+    "losse_cap",
+    "miss_label",
+    "no_cap",
+    "underfilled"
+  ],
+  "splits": {
+    "test": {
+      "images": 265,
+      "boxes": {
+        "0": 55,
+        "1": 32,
+        "2": 44,
+        "3": 45,
+        "4": 90
+      }
+    },
+    "train": {
+      "images": 8520,
+      "boxes": {
+        "0": 1715,
+        "1": 1075,
+        "2": 1385,
+        "3": 1450,
+        "4": 2975
+      }
+    },
+    "valid": {
+      "images": 527,
+      "boxes": {
+        "0": 102,
+        "1": 66,
+        "2": 90,
+        "3": 90,
+        "4": 183
+      }
+    }
+  },
+  "project_info": {
+    "name": "Detect deformed water bottles",
+    "type": "object-detection",
+    "annotation": "bottle-quality-inspection",
+    "classes": {
+      "losse_cap": 313,
+      "underfilled": 868,
+      "miss_label": 411,
+      "no_cap": 425,
+      "bottle": 1231
+    },
+    "splits": {
+      "export": 0,
+      "valid": 527,
+      "test": 265,
+      "train": 1704
+    }
+  },
+  "failed_sources": [],
+  "downloaded_at": "2026-12-02T01:49:39+00:00"
+}

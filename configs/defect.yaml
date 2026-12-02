@@ -1,0 +1,24 @@
+# Model tầng 2: lỗi bao bì chai (nắp, nhãn, mức nước)
+name: defect
+raw: defect
+# Ảnh cắt từ 17 video: tên dạng <clip>_<số>_<số>_mp4-<frame>. Chia tập theo clip để tránh rò rỉ.
+clip_regex: '^(\d+)_\d+_\d+_mp4-\d+'
+sources:
+  - {workspace: datq-thanh, project: detect-deformed-water-bottles-sy25k}
+  - {workspace: bottle-defect-detection-8leya, project: project-bottle-defect-detection-5zy5f}
+version: null
+defect_classes: [losse_cap, miss_label, no_cap, underfilled]
+models: [yolo11n, yolo11s]       # yolo11n train trước (nhanh), yolo11s để so sánh
+epochs: 40
+patience: 10
+imgsz: 640
+batch: 8
+time: 0.6
+dedupe_train: true
+cache: false                   # cache RAM làm hết bộ nhớ (ảnh gốc lớn); GPU mới là nút cổ chai
+workers: 2
+seed: 42
+test_frac: 0.15
+val_frac: 0.15
+# Chọn model: mAP50-95 cao nhất trên val; model nhỏ hơn kém không quá mức này thì ưu tiên model nhỏ (demo real-time)
+select_tolerance: 0.02

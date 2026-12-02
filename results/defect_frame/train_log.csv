@@ -1,0 +1,2 @@
+model,minutes,epochs_cfg,time_cap_h,batch,imgsz,finished_at
+yolo11n,18.4,40,0.3,8,640,2026-12-02T09:21:12

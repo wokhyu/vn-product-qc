@@ -1,0 +1,74 @@
+{
+  "name": "brand",
+  "workspace": "hcm-university-of-technology-and-education",
+  "project": "label-case-2",
+  "version": 4,
+  "versions": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "url": "https://universe.roboflow.com/hcm-university-of-technology-and-education/label-case-2/dataset/4",
+  "license": "CC BY 4.0",
+  "classes": [
+    "333 Beer",
+    "Chocopie box",
+    "Coca-cola 1.5l bottle",
+    "Mirinda cans",
+    "Pepsi 1.5l bottle",
+    "Pepsi cans",
+    "Redbull cans",
+    "SaiGon Beer",
+    "Sting cans",
+    "TH Truemilk 1l box",
+    "Vinamilk 1l box",
+    "Winter Melon Tea"
+  ],
+  "splits": {
+    "train": {
+      "images": 1122,
+      "boxes": {
+        "0": 152,
+        "1": 77,
+        "2": 141,
+        "3": 235,
+        "4": 74,
+        "5": 212,
+        "6": 330,
+        "7": 165,
+        "8": 289,
+        "9": 68,
+        "10": 56,
+        "11": 121
+      }
+    }
+  },
+  "project_info": {
+    "name": "Label Case 2",
+    "type": "object-detection",
+    "annotation": "object",
+    "classes": {
+      "Mirinda cans": 193,
+      "Winter Melon Tea": 75,
+      "Pepsi 1.5l bottle": 68,
+      "Vinamilk 1l box": 56,
+      "Sting cans": 237,
+      "SaiGon Beer": 140,
+      "TH Truemilk 1l box": 61,
+      "Pepsi cans": 171,
+      "Redbull cans": 297,
+      "heniken": 3,
+      "333 Beer": 91,
+      "Chocopie box": 70,
+      "Coca-cola 1.5l bottle": 126
+    },
+    "splits": {
+      "valid": 0,
+      "test": 0,
+      "train": 1125
+    }
+  },
+  "failed_sources": [],
+  "downloaded_at": "2026-12-02T01:39:16+00:00"
+}

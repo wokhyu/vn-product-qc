@@ -1,0 +1,3 @@
+split,brightness,contrast,sharpness,saturation,box_area
+test,101.628,49.569,2.595,80.544,0.007
+train,97.397,50.634,2.47,75.229,0.012

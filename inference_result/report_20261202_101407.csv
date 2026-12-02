@@ -1,0 +1,6 @@
+bottle_id,timestamp,bottle_number,result,bottle_type,defects,reasons
+ITEM-20261202_101407-0001,2026-12-02T10:14:12,1,PASS,Pepsi 1.5l bottle,,
+ITEM-20261202_101407-0002,2026-12-02T10:14:22,2,FAIL,Pepsi 1.5l bottle,underfilled,Lỗi bao bì: thiếu nước (score 0.50) | Lỗi bao bì: thiếu nước (score 0.55) | Lỗi bao bì: thiếu nước (score 0.60) | Lỗi bao bì: thiếu nước (score 0.61) | Lỗi bao bì: thiếu nước (score 0.64)
+ITEM-20261202_101407-0003,2026-12-02T10:14:34,3,FAIL,-,no_cap,Lỗi bao bì: mất nắp (score 0.44) | Lỗi bao bì: mất nắp (score 0.46) | Lỗi bao bì: mất nắp (score 0.48) | Lỗi bao bì: mất nắp (score 0.51) | Lỗi bao bì: mất nắp (score 0.56)
+ITEM-20261202_101407-0004,2026-12-02T10:14:45,4,FAIL,Pepsi 1.5l bottle,losse_cap,Lỗi bao bì: nắp lỏng (score 0.68) | Lỗi bao bì: nắp lỏng (score 0.78) | Lỗi bao bì: nắp lỏng (score 0.83) | Lỗi bao bì: nắp lỏng (score 0.85)
+ITEM-20261202_101407-0005,2026-12-02T10:15:00,5,FAIL,-,miss_label,Thiếu tem

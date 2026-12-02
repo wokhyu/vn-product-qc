@@ -1,0 +1,37 @@
+{
+  "images_raw": 9312,
+  "groups": 2381,
+  "groups_gt1": 1659,
+  "md5_duplicates": 5,
+  "no_label_file": 0,
+  "background_images": 5,
+  "boxes": 9397,
+  "polygon_boxes": 1871,
+  "bad_lines": 0,
+  "dropped_duplicates": 6931,
+  "leakage": 0,
+  "split_images": {
+    "train": 1703,
+    "val": 343,
+    "test": 335
+  },
+  "split_boxes": {
+    "train": 1711,
+    "val": 345,
+    "test": 338
+  },
+  "defect_classes": [
+    "losse_cap",
+    "miss_label",
+    "no_cap",
+    "underfilled"
+  ],
+  "classes": [
+    "bottle",
+    "losse_cap",
+    "miss_label",
+    "no_cap",
+    "underfilled"
+  ],
+  "split_by": "nhóm ảnh (tên gốc + MD5)"
+}

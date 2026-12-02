@@ -1,0 +1,22 @@
+# Model tầng 1: nhận sản phẩm hãng Việt Nam
+name: brand
+sources:                       # thử lần lượt, dùng nguồn đầu tiên tải được
+  - {workspace: hcm-university-of-technology-and-education, project: label-case-2}
+  - {workspace: ute-edgst, project: thuonghieu5}
+  - {workspace: thaidd, project: coca-pepsi-juhuf}
+version: null                  # null = version mới nhất
+defect_classes: []             # tầng 1 không có lớp lỗi
+models: [yolo11n, yolo11s]       # yolo11n train trước (nhanh), yolo11s để so sánh
+epochs: 40
+patience: 10
+imgsz: 640
+batch: 8
+time: 0.6                      # giờ, giới hạn mỗi lần train (null = theo epochs)
+dedupe_train: true             # train chỉ giữ 1 ảnh mỗi nhóm augment của Roboflow
+cache: false                   # cache RAM làm hết bộ nhớ (ảnh gốc lớn); GPU mới là nút cổ chai
+workers: 2
+seed: 42
+test_frac: 0.15
+val_frac: 0.15
+# Chọn model: mAP50-95 cao nhất trên val; model nhỏ hơn kém không quá mức này thì ưu tiên model nhỏ (demo real-time)
+select_tolerance: 0.02

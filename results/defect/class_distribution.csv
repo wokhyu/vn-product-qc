@@ -1,0 +1,6 @@
+name,train,val,test
+bottle,241,66,70
+losse_cap,146,71,96
+miss_label,182,115,114
+no_cap,209,0,216
+underfilled,198,267,403
